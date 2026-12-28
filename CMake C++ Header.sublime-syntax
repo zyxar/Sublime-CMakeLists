@@ -19,14 +19,11 @@ contexts:
             - match: \}
               scope: keyword.other.block.end.cmake
               pop: true
-        - match: \@
-          scope: keyword.other.block.start.cmake
-          push:
-            - meta_include_prototype: true
-            - meta_scope: variable.cmake
-            - match: \@
-              scope: keyword.other.block.end.cmake
-              pop: true
+        - match: '(@)([a-zA-Z0-9_./+-]+)(@)'
+          scope: variable.cmake
+          captures:
+            1: keyword.other.block.start.cmake
+            3: keyword.other.block.end.cmake
         - match: ^\s*(\#\s*cmakedefine)\b
           captures:
             1: meta.preprocessor.macro.c++ keyword.control.import.cmakedefine.c++
